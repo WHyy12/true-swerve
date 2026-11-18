@@ -3,6 +3,8 @@
 #include "swerve_module.h"
 #include <cmath>
 
+namespace swerve {
+
 class SwerveDrive {
 private:
     swerve::SwerveModule left_module_a;
@@ -27,10 +29,7 @@ public:
     }
 
     void turn_to_position(double rotation, vex::rotationUnits units, double velocity, vex::velocityUnits v_units, bool wait) {
-        double left_error = rotation - left_module_a.rotation(vex::deg);
-        double right_error = rotation - right_module_a.rotation(vex::deg);
-
-        left_error = std::fmod((left_error + 180), 360) - 180;
-        right_error = std::fmod((right_error + 180), 360) - 180;
+        modules.spin_to_position(rotation, units, velocity, v_units, wait);
     }
 };
+} // swerve

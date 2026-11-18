@@ -14,5 +14,4 @@ public:
     void spin(vex::directionType dir, double velocity, vex::velocityUnits units);
     double rotation(vex::rotationUnits units);
 };
-
-}
+} // swerve

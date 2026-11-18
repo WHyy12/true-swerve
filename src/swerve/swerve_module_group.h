@@ -11,8 +11,13 @@ private:
     std::vector<swerve::SwerveModule> modules;
 public:
     SwerveModuleGroup(std::initializer_list<swerve::SwerveModule> m);
+    void add(const swerve::SwerveModule &m);
+    auto begin();
+    auto end();
+    auto begin() const;
+    auto end() const;
     void drive(vex::directionType dir, double velocity, vex::velocityUnits units);
     void spin(vex::directionType dir, double velocity, vex::velocityUnits units);
+    void spin_to_position(double rotation, vex::rotationUnits units, double velocity, vex::velocityUnits v_units, bool wait);
 };
-
-}
+} // swerve

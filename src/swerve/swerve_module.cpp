@@ -1,6 +1,8 @@
 #include "swerve_module.h"
 #include "vex.h"
 
+namespace swerve {
+
 class SwerveModule {
 private:
     vex::motor drive_motor;
@@ -21,3 +23,4 @@ public:
         return steer_motor.position(units);
     }
 };
+} // swerve
