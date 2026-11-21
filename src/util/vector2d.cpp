@@ -2,8 +2,7 @@
 #include <cmath>
 
 namespace util {
-double x;
-double y;
+Vector2D::Vector2D(double x, double y) : x(x), y(y) {}
 
 double Vector2D::magnitude() {
     return std::sqrt(x*x + y*y);
