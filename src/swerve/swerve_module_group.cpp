@@ -31,10 +31,6 @@ void SwerveModuleGroup::spin(vex::directionType dir, double velocity, vex::veloc
 }
 
 void SwerveModuleGroup::spin_to_position(double rotation, vex::rotationUnits units, double velocity, vex::velocityUnits v_units, bool wait) {
-    for (auto &m : modules) {
-        double error = rotation - m.rotation(units);
-        error = std::fmod((error + 180), 360) - 180;
-        m.spin(vex::fwd, error * kP, vex::velocityUnits::pct);
-    }
+    for(auto &m : modules) m.spin_to_position(rotation, units, velocity, v_units, wait);
 }
 } // swerve

@@ -10,8 +10,7 @@ namespace swerve {
 class SwerveModuleGroup {
 private:
     std::vector<swerve::SwerveModule> modules;
-
-    double kP = 0.5; // simple P controller for steering
+    
 public:
     using iterator = std::vector<swerve::SwerveModule>::iterator;
     using const_iterator = std::vector<swerve::SwerveModule>::const_iterator;

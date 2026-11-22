@@ -1,5 +1,6 @@
 #include "swerve_module.h"
 #include "vex.h"
+#include <cmath>
 
 namespace swerve {
 
@@ -11,6 +12,12 @@ void SwerveModule::drive(vex::directionType dir, double velocity, vex::velocityU
 
 void SwerveModule::spin(vex::directionType dir, double velocity, vex::velocityUnits units) {
     steer_motor.spin(dir, velocity, units);
+}
+
+void SwerveModule::spin_to_position(double rotation, vex::rotationUnits units, double velocity, vex::velocityUnits v_units, bool wait) {
+    double error = rotation - steer_motor.position(units);
+    error = std::fmod((error + 180), 360) - 180;
+    steer_motor.spin(vex::fwd, error * 0.5, vex::velocityUnits::pct);
 }
 
 double SwerveModule::rotation(vex::rotationUnits units) {
