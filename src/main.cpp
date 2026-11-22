@@ -8,12 +8,14 @@
 /*----------------------------------------------------------------------------*/
 #include "vex.h"
 #include "vector2d.h"
+#include "swerve_drive.h"
+#include "swerve_module.h"
+#include "swerve_module_group.h"
 
-vex::brain Brain = vex::brain();
+vex::brain brain = vex::brain();
 
-vex::controller con = vex::controller(vex::primary);
-vex::aivision ai = vex::aivision(vex::PORT9);
-vex::rotation rot = vex::rotation(vex::PORT10);
+vex::controller controller = vex::controller(vex::primary);
+vex::aivision aivision = vex::aivision(vex::PORT9);
 
 vex::motor left_motor_a = vex::motor(vex::PORT1);
 vex::motor left_motor_b = vex::motor(vex::PORT2);
@@ -24,10 +26,39 @@ vex::motor left_steer_motor_b = vex::motor(vex::PORT6);
 vex::motor right_steer_motor_a = vex::motor(vex::PORT7);
 vex::motor right_steer_motor_b = vex::motor(vex::PORT8);
 
-int main() {
-    while(1) {
-        
-        
-        vex::this_thread::sleep_for(10);
+swerve::SwerveModule left_module_a = swerve::SwerveModule(left_motor_a, left_steer_motor_a);
+swerve::SwerveModule left_module_b = swerve::SwerveModule(left_motor_b, left_steer_motor_b);
+swerve::SwerveModule right_module_a = swerve::SwerveModule(right_motor_a, right_steer_motor_a);
+swerve::SwerveModule right_module_b = swerve::SwerveModule(right_motor_b, right_steer_motor_b);
+
+swerve::SwerveDrive drive = swerve::SwerveDrive({left_module_a, left_module_b, right_module_a, right_module_b});
+
+vex::gps gps = vex::gps(vex::PORT11);
+
+vex::competition comp = vex::competition();
+
+void drivercontrol() {
+    while (true) {
+        double left_x = controller.Axis4.position();
+        double left_y = controller.Axis3.position();
+        double right_x = controller.Axis1.position();
+        double right_y = controller.Axis2.position();
+
+        util::Vector2D left_vec = util::Vector2D(left_x, left_y);
+        util::Vector2D right_vec = util::Vector2D(right_x, right_y);
+
+        if (left_vec.magnitude() > 10) {
+            drive.drive(vex::directionType::fwd, left_vec.magnitude(), vex::velocityUnits::pct);
+            drive.turn_to_position(left_vec.angle_deg(), vex::rotationUnits::deg, 100, vex::velocityUnits::pct, false);
+        }
+
+        vex::wait(20, vex::msec);
     }
+}
+
+void autonomous() {}
+
+int main() {
+    comp.autonomous(autonomous);
+    comp.drivercontrol(drivercontrol);
 }
