@@ -14,6 +14,7 @@ public:
     void drive(vex::directionType dir, double velocity, vex::velocityUnits units);
     void spin(vex::directionType dir, double velocity, vex::velocityUnits units);
     void spin_to_position(double rotation, vex::rotationUnits units, double velocity, vex::velocityUnits v_units, bool wait);
+    void stop();
     double rotation(vex::rotationUnits units);
 };
 } // swerve

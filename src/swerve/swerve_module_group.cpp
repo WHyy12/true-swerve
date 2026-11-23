@@ -34,6 +34,10 @@ void SwerveModuleGroup::spin_to_position(double rotation, vex::rotationUnits uni
     for(auto &m : modules) m.spin_to_position(rotation, units, velocity, v_units, wait);
 }
 
+void SwerveModuleGroup::stop() {
+    for(auto &m : modules) m.stop();
+}
+
 swerve::SwerveModule& SwerveModuleGroup::operator[](size_t index) {
     return modules[index];
 }
