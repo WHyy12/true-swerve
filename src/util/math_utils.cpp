@@ -1,4 +1,5 @@
 namespace util {
+    
     double deg_to_rad(double deg) {
         return deg * 3.141592653589793 / 180.0;
     }

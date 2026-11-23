@@ -2,6 +2,7 @@
 #include <cmath>
 
 namespace util {
+    
 Vector2D::Vector2D(double x, double y) : x(x), y(y) {}
 
 double Vector2D::magnitude() {

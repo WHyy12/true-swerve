@@ -1,6 +1,7 @@
 #pragma once
 
 namespace util {
+    
 struct Vector2D {
 public:
     double x;
