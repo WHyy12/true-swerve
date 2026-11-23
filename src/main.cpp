@@ -31,9 +31,9 @@ swerve::SwerveModule left_module_b = swerve::SwerveModule(left_motor_b, left_ste
 swerve::SwerveModule right_module_a = swerve::SwerveModule(right_motor_a, right_steer_motor_a);
 swerve::SwerveModule right_module_b = swerve::SwerveModule(right_motor_b, right_steer_motor_b);
 
-swerve::SwerveDrive drive = swerve::SwerveDrive({left_module_a, left_module_b, right_module_a, right_module_b});
-
 vex::gps gps = vex::gps(vex::PORT11);
+
+swerve::SwerveDrive drive = swerve::SwerveDrive(left_module_a, left_module_b, right_module_a, right_module_b, gps, 10, 10);
 
 vex::competition comp = vex::competition();
 
@@ -52,6 +52,10 @@ void drivercontrol() {
             drive.turn_to_position(left_vec.angle_deg(), vex::rotationUnits::deg, 100, vex::velocityUnits::pct, false);
         }
 
+        if (right_vec.magnitude() > 10) {
+            drive.turn_heading(vex::right, right_x, vex::velocityUnits::pct);
+        }
+        
         vex::wait(20, vex::msec);
     }
 }
