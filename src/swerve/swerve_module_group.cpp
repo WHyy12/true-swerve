@@ -33,4 +33,12 @@ void SwerveModuleGroup::spin(vex::directionType dir, double velocity, vex::veloc
 void SwerveModuleGroup::spin_to_position(double rotation, vex::rotationUnits units, double velocity, vex::velocityUnits v_units, bool wait) {
     for(auto &m : modules) m.spin_to_position(rotation, units, velocity, v_units, wait);
 }
+
+swerve::SwerveModule& SwerveModuleGroup::operator[](size_t index) {
+    return modules[index];
+}
+
+const swerve::SwerveModule& SwerveModuleGroup::operator[](size_t index) const {
+    return modules[index];
+}
 } // swerve
