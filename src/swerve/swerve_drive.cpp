@@ -40,4 +40,47 @@ void SwerveDrive::turn_heading(vex::turnType dir, double velocity, vex::velocity
         right_module_b.drive(vex::directionType::rev, velocity, units);
     }
 }
+
+void SwerveDrive::move(double forward, double strafe, double turn, vex::velocityUnits units) {
+    forward = util::clamp(forward / 100.0, -1.0, 1.0) + gps.orientation(vex::OrientationType::yaw, vex::rotationUnits::deg);
+    strafe = util::clamp(strafe / 100.0, -1.0, 1.0) + gps.orientation(vex::OrientationType::yaw, vex::rotationUnits::deg);
+    turn = util::clamp(turn / 100.0, -1.0, 1.0);
+    chassis_radius = std::sqrt((wheel_base * wheel_base) + (track_width * track_width));
+
+    a = strafe - turn * (wheel_base / chassis_radius);
+    b = strafe + turn * (wheel_base / chassis_radius);
+    c = forward - turn * (track_width / chassis_radius);
+    d = forward + turn * (track_width / chassis_radius);
+
+    double speeds[4] = {
+        std::hypot(d, b), // Left Front
+        std::hypot(d, a), // Left Back
+        std::hypot(c, b), // Right Front
+        std::hypot(c, a)  // Right Back
+    };
+    
+    double angles[4] = {
+        std::atan2(d, b) * 180.0 / M_PI, // Left Front
+        std::atan2(d, a) * 180.0 / M_PI, // Left Back
+        std::atan2(c, b) * 180.0 / M_PI, // Right Front
+        std::atan2(c, a) * 180.0 / M_PI  // Right Back
+    };
+
+    double max_speed = *std::max_element(speeds, speeds + 4);
+    if (max_speed > 1.0) {
+        for (int i = 0; i < 4; i++) {
+            speeds[i] /= max_speed;
+        }
+    }
+
+    for (int i = 0; i < 4; i++) {
+        swerve::SwerveModule& module = modules[i];
+        module.spin_to_position(angles[i], vex::rotationUnits::deg, 100, vex::velocityUnits::pct, false);
+        module.drive(vex::directionType::fwd, speeds[i] * 100, vex::velocityUnits::pct);
+    }
+}
+
+void SwerveDrive::stop() {
+    modules.stop();
+}
 } // swerve
