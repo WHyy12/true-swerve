@@ -20,12 +20,12 @@ void SwerveModule::spin_to_position(double rotation, vex::rotationUnits units, d
     steer_motor.spin(vex::fwd, error * 0.5, vex::velocityUnits::pct);
 }
 
-double SwerveModule::rotation(vex::rotationUnits units) {
-    return steer_motor.position(units);
-}
-
 void SwerveModule::stop() {
     drive_motor.stop();
     steer_motor.stop();
+}
+
+double SwerveModule::rotation(vex::rotationUnits units) {
+    return steer_motor.position(units);
 }
 } // swerve
