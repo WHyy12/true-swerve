@@ -1,6 +1,8 @@
 #pragma once
 
 namespace util {
+
+constexpr double PI;
     
 double deg_to_rad(double deg);
 double rad_to_deg(double rad);
