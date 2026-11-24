@@ -1,5 +1,5 @@
-#include "src/swerve/swerve_module_group.h"
-#include "src/swerve/swerve_module.h"
+#include "swerve/swerve_module_group.h"
+#include "swerve/swerve_module.h"
 #include "vex.h"
 #include <vector>
 #include <initializer_list>
