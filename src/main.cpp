@@ -7,10 +7,10 @@
 /*                                                                            */
 /*----------------------------------------------------------------------------*/
 #include "vex.h"
-#include "vector2d.h"
-#include "swerve_drive.h"
-#include "swerve_module.h"
-#include "swerve_module_group.h"
+#include "util/vector2d.h"
+#include "swerve/swerve_drive.h"
+#include "swerve/swerve_module.h"
+#include "swerve/swerve_module_group.h"
 
 vex::brain brain = vex::brain();
 

@@ -1,7 +1,7 @@
 #pragma once
 
-#include "swerve_module.h"
-#include "swerve_module_group.h"
+#include "swerve/swerve_module.h"
+#include "swerve/swerve_module_group.h"
 #include "vex.h"
 
 namespace swerve {

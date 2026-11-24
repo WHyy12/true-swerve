@@ -1,9 +1,10 @@
-#include "vex.h"
-#include "swerve_module_group.h"
-#include "swerve_module.h"
-#include "swerve_drive.h"
+#include "swerve/swerve_drive.h"
+#include "swerve/swerve_module_group.h"
+#include "swerve/swerve_module.h"
 #include "util/math_utils.h"
+#include "swerve/swerve_drive.h"
 #include <cmath>
+#include <algorithm>
 
 namespace swerve {
 
