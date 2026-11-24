@@ -41,16 +41,16 @@ void SwerveDrive::turn_heading(vex::turnType dir, double velocity, vex::velocity
     }
 }
 
-void SwerveDrive::move(double forward, double strafe, double turn, vex::velocityUnits units) {
-    forward = util::clamp(forward / 100.0, -1.0, 1.0) + gps.orientation(vex::OrientationType::yaw, vex::rotationUnits::deg);
-    strafe = util::clamp(strafe / 100.0, -1.0, 1.0) + gps.orientation(vex::OrientationType::yaw, vex::rotationUnits::deg);
+void SwerveDrive::move(double forward, double strafe, double turn) {
+    forward = util::clamp(forward / 100.0, -1.0, 1.0);
+    strafe = util::clamp(strafe / 100.0, -1.0, 1.0);
     turn = util::clamp(turn / 100.0, -1.0, 1.0);
-    chassis_radius = std::sqrt((wheel_base * wheel_base) + (track_width * track_width));
+    double chassis_radius = std::sqrt((wheel_base * wheel_base) + (track_width * track_width));
 
-    a = strafe - turn * (wheel_base / chassis_radius);
-    b = strafe + turn * (wheel_base / chassis_radius);
-    c = forward - turn * (track_width / chassis_radius);
-    d = forward + turn * (track_width / chassis_radius);
+    double a = strafe - turn * (wheel_base / chassis_radius);
+    double b = strafe + turn * (wheel_base / chassis_radius);
+    double c = forward - turn * (track_width / chassis_radius);
+    double d = forward + turn * (track_width / chassis_radius);
 
     double speeds[4] = {
         std::hypot(d, b), // Left Front
