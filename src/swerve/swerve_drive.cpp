@@ -8,7 +8,7 @@
 
 namespace swerve {
 
-SwerveDrive::SwerveDrive(swerve::SwerveModule left_module_a, swerve::SwerveModule left_module_b, swerve::SwerveModule right_module_a, swerve::SwerveModule right_module_b, vex::gps gps, double wheelbase, double track_width)
+SwerveDrive::SwerveDrive(swerve::SwerveModule left_module_a, swerve::SwerveModule left_module_b, swerve::SwerveModule right_module_a, swerve::SwerveModule right_module_b, vex::gps gps, double wheel_base, double track_width)
 : left_module_a(left_module_a), left_module_b(left_module_b), right_module_a(right_module_a), right_module_b(right_module_b), gps(gps), wheel_base(wheel_base), track_width(track_width) {}
     
 void SwerveDrive::drive(vex::directionType dir, double velocity, vex::velocityUnits units) {
@@ -61,10 +61,10 @@ void SwerveDrive::move(double forward, double strafe, double turn) {
     };
     
     double angles[4] = {
-        std::atan2(d, b) * 180.0 / M_PI, // Left Front
-        std::atan2(d, a) * 180.0 / M_PI, // Left Back
-        std::atan2(c, b) * 180.0 / M_PI, // Right Front
-        std::atan2(c, a) * 180.0 / M_PI  // Right Back
+        std::atan2(d, b) * 180.0 / util::PI, // Left Front
+        std::atan2(d, a) * 180.0 / util::PI, // Left Back
+        std::atan2(c, b) * 180.0 / util::PI, // Right Front
+        std::atan2(c, a) * 180.0 / util::PI  // Right Back
     };
 
     double max_speed = *std::max_element(speeds, speeds + 4);
