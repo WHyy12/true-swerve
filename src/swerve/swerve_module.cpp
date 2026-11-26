@@ -1,38 +1,33 @@
 #include "swerve/swerve_module.h"
+#include "util/math_utils.h"
 #include "vex.h"
 #include <cmath>
 
 namespace swerve {
 
-SwerveModule::SwerveModule(vex::motor drive_motor, vex::motor steer_motor) : drive_motor(drive_motor), steer_motor(steer_motor) {}
+SwerveModule::SwerveModule(vex::motor drive_motor, vex::motor steer_motor, bool reverse) : drive_motor(drive_motor), steer_motor(steer_motor), reverse(reverse) {}
 
 void SwerveModule::drive(vex::directionType dir, double velocity, vex::velocityUnits units) {
-    drive_motor.spin(dir, velocity, units);
+    drive_motor.spin(dir, reverse ? -velocity : velocity, units);
 }
 
-void SwerveModule::spin(vex::directionType dir, double velocity, vex::velocityUnits units) {
-    steer_motor.spin(dir, velocity, units);
+void SwerveModule::spin(vex::turnType dir, double velocity, vex::velocityUnits units) {
+    steer_motor.spin(dir == vex::turnType::left ? vex::directionType::rev : vex::directionType::fwd, reverse ? -velocity : velocity, units);
+}
+
+void SwerveModule::spin_for(vex::turnType dir, double rotation, vex::rotationUnits units, double velocity, vex::velocityUnits v_units, bool wait) {
+    spin_to_position(steer_rotation(units) + rotation, units, reverse ? -velocity : velocity, v_units, wait);
 }
 
 void SwerveModule::spin_to_position(double rotation, vex::rotationUnits units, double velocity, vex::velocityUnits v_units, bool wait) {
-    double error = rotation - steer_motor.position(units);
-    error = std::fmod((error + 180), 360) - 180;
-
-    double command = std::fabs(velocity) * std::fabs(error) / 180.0;
-
-    if (error >= 0) {
-        steer_motor.spin(vex::directionType::fwd, command, v_units);
-    } else {
-        steer_motor.spin(vex::directionType::rev, command, v_units);
-    }
-
-    if (wait && command > 0) {
-        do {
-            vex::wait(10, vex::msec);
-            error = rotation - steer_motor.position(units);
-            error = std::fmod((error + 180), 360) - 180;
-        } while (std::fabs(error) > 1.0);
-        steer_motor.stop();
+    while (true) {
+        double voltage = steer_pid.calculate(rotation, steer_motor.position(units), 0.02);
+        steer_motor.spin(vex::directionType::fwd, voltage, vex::voltageUnits::volt);
+        if (wait && std::fabs(rotation - steer_motor.position(units)) < 1.0) {
+            steer_motor.stop();
+            break;
+        }
+        vex::wait(20, vex::msec);
     }
 }
 
@@ -41,7 +36,30 @@ void SwerveModule::stop() {
     steer_motor.stop();
 }
 
-double SwerveModule::rotation(vex::rotationUnits units) {
+double SwerveModule::drive_position(vex::rotationUnits units) {
+    return drive_motor.position(units);
+}
+
+double SwerveModule::drive_rotation(vex::rotationUnits units) {
+    if (units == vex::rotationUnits::deg) {
+        return util::fmod(drive_motor.position(units), 360.0);
+    } else if (units == vex::rotationUnits::rev) {
+        return util::fmod(drive_motor.position(units), 1.0);
+    }
+    return 0.0; // Default return value if units are not recognized
+}
+
+double SwerveModule::steer_position(vex::rotationUnits units)
+{
     return steer_motor.position(units);
+}
+
+double SwerveModule::steer_rotation(vex::rotationUnits units) {
+    if (units == vex::rotationUnits::deg) {
+        return util::fmod(steer_motor.position(units), 360.0);
+    } else if (units == vex::rotationUnits::rev) {
+        return util::fmod(steer_motor.position(units), 1.0);
+    }
+    return 0.0; // Default return value if units are not recognized
 }
 } // swerve
