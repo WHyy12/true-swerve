@@ -1,1 +1,0 @@
-To verify C++ changes and check for compiler errors, run `mingw32-make` in the terminal.
