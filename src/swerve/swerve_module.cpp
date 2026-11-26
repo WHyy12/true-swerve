@@ -17,7 +17,23 @@ void SwerveModule::spin(vex::directionType dir, double velocity, vex::velocityUn
 void SwerveModule::spin_to_position(double rotation, vex::rotationUnits units, double velocity, vex::velocityUnits v_units, bool wait) {
     double error = rotation - steer_motor.position(units);
     error = std::fmod((error + 180), 360) - 180;
-    steer_motor.spin(vex::fwd, error * 0.5, vex::velocityUnits::pct);
+
+    double command = std::fabs(velocity) * std::fabs(error) / 180.0;
+
+    if (error >= 0) {
+        steer_motor.spin(vex::directionType::fwd, command, v_units);
+    } else {
+        steer_motor.spin(vex::directionType::rev, command, v_units);
+    }
+
+    if (wait && command > 0) {
+        do {
+            vex::wait(10, vex::msec);
+            error = rotation - steer_motor.position(units);
+            error = std::fmod((error + 180), 360) - 180;
+        } while (std::fabs(error) > 1.0);
+        steer_motor.stop();
+    }
 }
 
 void SwerveModule::stop() {
