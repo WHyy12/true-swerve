@@ -1,9 +1,8 @@
-#include "swerve_module_group.h"
-#include "swerve_module.h"
+#include "swerve/swerve_module_group.h"
+#include "swerve/swerve_module.h"
 #include "vex.h"
 #include <vector>
 #include <initializer_list>
-#include <cmath>
 
 namespace swerve {
 
@@ -31,10 +30,18 @@ void SwerveModuleGroup::spin(vex::directionType dir, double velocity, vex::veloc
 }
 
 void SwerveModuleGroup::spin_to_position(double rotation, vex::rotationUnits units, double velocity, vex::velocityUnits v_units, bool wait) {
-    for (auto &m : modules) {
-        double error = rotation - m.rotation(units);
-        error = std::fmod((error + 180), 360) - 180;
-        m.spin(vex::fwd, error * kP, vex::velocityUnits::pct);
-    }
+    for(auto &m : modules) m.spin_to_position(rotation, units, velocity, v_units, wait);
+}
+
+void SwerveModuleGroup::stop() {
+    for(auto &m : modules) m.stop();
+}
+
+swerve::SwerveModule& SwerveModuleGroup::operator[](size_t index) {
+    return modules[index];
+}
+
+const swerve::SwerveModule& SwerveModuleGroup::operator[](size_t index) const {
+    return modules[index];
 }
 } // swerve
