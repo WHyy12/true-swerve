@@ -2,7 +2,7 @@
 
 namespace util {
 
-constexpr double PI;
+constexpr double PI = 3.141592653589793;
     
 double deg_to_rad(double deg);
 double rad_to_deg(double rad);

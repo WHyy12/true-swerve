@@ -1,8 +1,6 @@
 #include <cmath>
 
 namespace util {
-
-constexpr double PI = 3.14159265358979323846;
     
 double deg_to_rad(double deg) {
     return deg * 3.141592653589793 / 180.0;
