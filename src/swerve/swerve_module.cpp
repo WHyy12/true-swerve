@@ -20,13 +20,26 @@ void SwerveModule::spin_for(vex::turnType dir, double rotation, vex::rotationUni
 }
 
 void SwerveModule::spin_to_position(double rotation, vex::rotationUnits units, double velocity, vex::velocityUnits v_units, bool wait) {
+    double error = std::atan2(std::sin(steer_rotation(units) - rotation), std::cos(steer_rotation(units) - rotation));
+
+    if (std::fabs(error) > (units == vex::rotationUnits::deg ? 90.0 : 0.25)) {
+        rotation += units == vex::rotationUnits::deg ? 180.0 : 0.5;
+        reverse = !reverse;
+
+        error = std::atan2(std::sin(steer_rotation(units) - rotation), std::cos(steer_rotation(units) - rotation));
+    }
+
     while (true) {
+        error = std::atan2(std::sin(steer_rotation(units) - rotation), std::cos(steer_rotation(units) - rotation));
+
         double voltage = steer_pid.calculate(rotation, steer_motor.position(units), 0.02);
         steer_motor.spin(vex::directionType::fwd, voltage, vex::voltageUnits::volt);
-        if (wait && std::fabs(rotation - steer_motor.position(units)) < 1.0) {
+
+        if (wait && std::fabs(error) < (units == vex::rotationUnits::deg ? 1.0 : 0.01)) {
             steer_motor.stop();
             break;
         }
+
         vex::wait(20, vex::msec);
     }
 }
@@ -49,8 +62,7 @@ double SwerveModule::drive_rotation(vex::rotationUnits units) {
     return 0.0; // Default return value if units are not recognized
 }
 
-double SwerveModule::steer_position(vex::rotationUnits units)
-{
+double SwerveModule::steer_position(vex::rotationUnits units) {
     return steer_motor.position(units);
 }
 
