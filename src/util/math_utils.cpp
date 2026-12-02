@@ -18,6 +18,8 @@ int clamp(int val, int min, int max) {
     return val < min ? min : (val > max ? max : val);
 }
 
+// These modulo functions return a non-negative remainder for positive divisors. 
+// Works well for wrapping angles into a range such as [0, 360).
 int mod(int dividend, int divisor) {
     int rem = dividend % divisor;
     if ((rem != 0) && ((rem < 0) != (divisor < 0))) {

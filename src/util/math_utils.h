@@ -2,6 +2,7 @@
 
 namespace util {
 
+// M_PI is known to be non-standard and may not be defined by all compilers, so this is a portable replacement.
 constexpr double PI = 3.141592653589793;
     
 double deg_to_rad(double deg);

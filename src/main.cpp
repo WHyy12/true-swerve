@@ -47,6 +47,7 @@ void drivercontrol() {
         util::Vector2D left_vec = util::Vector2D(left_x, left_y);
         util::Vector2D right_vec = util::Vector2D(right_x, right_y);
 
+        // Checks if the controller joystick is a deadzone
         if (left_vec.magnitude() > 10) {
             drive.drive(vex::directionType::fwd, left_vec.magnitude(), vex::velocityUnits::pct);
             drive.turn_to_position(left_vec.angle_deg(), vex::rotationUnits::deg, 100, vex::velocityUnits::pct, false);
