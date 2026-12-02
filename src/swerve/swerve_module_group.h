@@ -22,7 +22,7 @@ public:
     const_iterator begin() const;
     const_iterator end() const;
     void drive(vex::directionType dir, double velocity, vex::velocityUnits units);
-    void spin(vex::directionType dir, double velocity, vex::velocityUnits units);
+    void spin(vex::turnType dir, double velocity, vex::velocityUnits units);
     void spin_to_position(double rotation, vex::rotationUnits units, double velocity, vex::velocityUnits v_units, bool wait);
     void stop();
     swerve::SwerveModule& operator[](size_t index);

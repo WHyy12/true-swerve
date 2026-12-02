@@ -25,7 +25,7 @@ void SwerveModuleGroup::drive(vex::directionType dir, double velocity, vex::velo
     for(auto &m : modules) m.drive(dir, velocity, units);
 }
 
-void SwerveModuleGroup::spin(vex::directionType dir, double velocity, vex::velocityUnits units) {
+void SwerveModuleGroup::spin(vex::turnType dir, double velocity, vex::velocityUnits units) {
     for(auto &m : modules) m.spin(dir, velocity, units);
 }
 

@@ -26,10 +26,10 @@ vex::motor left_steer_motor_b = vex::motor(vex::PORT6);
 vex::motor right_steer_motor_a = vex::motor(vex::PORT7);
 vex::motor right_steer_motor_b = vex::motor(vex::PORT8);
 
-swerve::SwerveModule left_module_a = swerve::SwerveModule(left_motor_a, left_steer_motor_a);
-swerve::SwerveModule left_module_b = swerve::SwerveModule(left_motor_b, left_steer_motor_b);
-swerve::SwerveModule right_module_a = swerve::SwerveModule(right_motor_a, right_steer_motor_a);
-swerve::SwerveModule right_module_b = swerve::SwerveModule(right_motor_b, right_steer_motor_b);
+swerve::SwerveModule left_module_a = swerve::SwerveModule(left_motor_a, left_steer_motor_a, false);
+swerve::SwerveModule left_module_b = swerve::SwerveModule(left_motor_b, left_steer_motor_b, false);
+swerve::SwerveModule right_module_a = swerve::SwerveModule(right_motor_a, right_steer_motor_a, false);
+swerve::SwerveModule right_module_b = swerve::SwerveModule(right_motor_b, right_steer_motor_b, false);
 
 vex::gps gps = vex::gps(vex::PORT11);
 
