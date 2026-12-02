@@ -1,4 +1,5 @@
 #include "util/vector2d.h"
+#include "util/math_utils.h"
 #include <cmath>
 
 namespace util {
@@ -14,6 +15,6 @@ double Vector2D::angle() {
 }
 
 double Vector2D::angle_deg() {
-    return std::atan2(y, x) * 180 / M_PI;
+    return std::atan2(y, x) * 180 / util::PI;
 }
 } // util
