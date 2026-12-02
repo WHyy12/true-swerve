@@ -17,6 +17,13 @@ PIDController::PIDController(double p, double i, double d)
       output_min(-1e9), output_max(1e9),
       has_previous_error(false) {}
 
+PIDController::PIDController(double p, double i, double d, double integral_min, double integral_max, double output_min, double output_max)
+    : kP(p), kI(i), kD(d),
+      integral(0), previous_error(0),
+      integral_min(integral_min), integral_max(integral_max),
+      output_min(output_min), output_max(output_max),
+      has_previous_error(false) {}
+
 double PIDController::calculate(double setpoint, double measurement, double dt) {
     double error = setpoint - measurement;
 

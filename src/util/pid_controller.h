@@ -6,6 +6,7 @@ class PIDController {
 public:
     PIDController();
     PIDController(double p, double i, double d);
+    PIDController(double p, double i, double d, double integral_min, double integral_max, double output_min, double output_max);
 
     double calculate(double setpoint, double measurement, double dt);
     void reset();
