@@ -6,13 +6,6 @@
 namespace swerve {
 
 class SwerveModule {
-private:
-    vex::motor drive_motor;
-    vex::motor steer_motor;
-
-    util::PIDController drive_pid = util::PIDController(1.0, 0.0, 0.1);
-    util::PIDController steer_pid = util::PIDController(1.0, 0.0, 0.1);
-    
 public:
     bool reverse;
 
@@ -26,5 +19,12 @@ public:
     double drive_rotation(vex::rotationUnits units);
     double steer_position(vex::rotationUnits units);
     double steer_rotation(vex::rotationUnits units);
+
+private:
+    vex::motor drive_motor;
+    vex::motor steer_motor;
+
+    util::PIDController drive_pid = util::PIDController(1.0, 0.0, 0.1);
+    util::PIDController steer_pid = util::PIDController(1.0, 0.0, 0.1);
 };
 } // swerve

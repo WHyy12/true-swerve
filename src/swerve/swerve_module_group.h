@@ -8,9 +8,6 @@
 namespace swerve {
 
 class SwerveModuleGroup {
-private:
-    std::vector<swerve::SwerveModule> modules;
-    
 public:
     using iterator = std::vector<swerve::SwerveModule>::iterator;
     using const_iterator = std::vector<swerve::SwerveModule>::const_iterator;
@@ -27,5 +24,8 @@ public:
     void stop();
     swerve::SwerveModule& operator[](size_t index);
     const swerve::SwerveModule& operator[](size_t index) const;
+
+private:
+    std::vector<swerve::SwerveModule> modules;
 };
 } // swerve

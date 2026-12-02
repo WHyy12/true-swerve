@@ -5,7 +5,7 @@
 
 namespace swerve {
 
-SwerveModule::SwerveModule(vex::motor drive_motor, vex::motor steer_motor, bool reverse) : drive_motor(drive_motor), steer_motor(steer_motor), reverse(reverse) {}
+SwerveModule::SwerveModule(vex::motor drive_motor, vex::motor steer_motor, bool reverse) : reverse(reverse), drive_motor(drive_motor), steer_motor(steer_motor) {}
 
 void SwerveModule::drive(vex::directionType dir, double velocity, vex::velocityUnits units) {
     drive_motor.spin(dir, reverse ? -velocity : velocity, units);
