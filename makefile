@@ -28,5 +28,26 @@ INC_F  = include src
 # build targets
 all: $(BUILD)/$(PROJECT).bin
 
+# --- UNIT TESTING CONFIG (HOST COMPILER) ---
+HOST_CXX = g++
+HOST_CXXFLAGS = -std=c++11 -Wall -Wextra -Iinclude -Isrc
+TEST_SRC = $(wildcard tests/*.cpp) $(wildcard tests/*/*.cpp)
+TEST_TARGET = $(BUILD)/run_tests
+
+# Exclude main.cpp (which initializes VEX Brain hardware/competition tasks)
+TESTABLE_SRC = src/util/math_utils.cpp \
+               src/util/pid_controller.cpp \
+               src/util/vector2d.cpp
+
+test: $(TEST_TARGET)
+	./$(TEST_TARGET)
+
+$(TEST_TARGET): $(TEST_SRC) $(TESTABLE_SRC)
+	@mkdir -p $(BUILD)
+	$(HOST_CXX) $(HOST_CXXFLAGS) $^ -o $@
+
+.PHONY: test
+# -------------------------------------------
+
 # include build rules
 include vex/mkrules.mk
