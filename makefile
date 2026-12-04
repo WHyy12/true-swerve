@@ -28,26 +28,38 @@ INC_F  = include src
 # build targets
 all: $(BUILD)/$(PROJECT).bin
 
-# --- UNIT TESTING CONFIG (HOST COMPILER) ---
+# --- SHARED HOST TESTING CONFIG ---
 HOST_CXX = g++
 HOST_CXXFLAGS = -std=c++11 -Wall -Wextra -Iinclude -Isrc
-TEST_SRC = $(wildcard tests/*.cpp) $(wildcard tests/*/*.cpp)
-TEST_TARGET = $(BUILD)/run_tests
 
 # Exclude main.cpp (which initializes VEX Brain hardware/competition tasks)
 TESTABLE_SRC = src/util/math_utils.cpp \
                src/util/pid_controller.cpp \
                src/util/vector2d.cpp
 
-test: $(TEST_TARGET)
-	./$(TEST_TARGET)
+# --- MANUAL / SIMULATION TESTS ---
+SIM_SRC = $(filter-out tests/doctest_main.cpp $(wildcard tests/doctest*.cpp) $(wildcard tests/doctest*/*.cpp), $(wildcard tests/*.cpp) $(wildcard tests/*/*.cpp))
+SIM_TARGET = $(BUILD)/run_sim_tests
 
-$(TEST_TARGET): $(TEST_SRC) $(TESTABLE_SRC)
+test: $(SIM_TARGET)
+	./$(SIM_TARGET)
+
+$(SIM_TARGET): $(SIM_SRC) $(TESTABLE_SRC)
 	@mkdir -p $(BUILD)
 	$(HOST_CXX) $(HOST_CXXFLAGS) $^ -o $@
 
-.PHONY: test
-# -------------------------------------------
+# --- DOCTEST UNIT TESTS ---
+UNIT_SRC = $(wildcard tests/doctest*.cpp) $(wildcard tests/doctest*/*.cpp)
+UNIT_TARGET = $(BUILD)/run_unit_tests
+
+doctest: $(UNIT_TARGET)
+	./$(UNIT_TARGET)
+
+$(UNIT_TARGET): $(UNIT_SRC) $(TESTABLE_SRC)
+	@mkdir -p $(BUILD)
+	$(HOST_CXX) $(HOST_CXXFLAGS) $^ -o $@
+
+.PHONY: test doctest
 
 # include build rules
 include vex/mkrules.mk
