@@ -38,10 +38,10 @@ TESTABLE_SRC = src/util/math_utils.cpp \
                src/util/vector2d.cpp
 
 # --- MANUAL / SIMULATION TESTS ---
-SIM_SRC = $(filter-out tests/doctest_main.cpp $(wildcard tests/doctest*.cpp) $(wildcard tests/doctest*/*.cpp), $(wildcard tests/*.cpp) $(wildcard tests/*/*.cpp))
+SIM_SRC = $(wildcard tests/simtest*.cpp) $(wildcard tests/simtest*/*.cpp)
 SIM_TARGET = $(BUILD)/run_sim_tests
 
-test: $(SIM_TARGET)
+simtest: $(SIM_TARGET)
 	./$(SIM_TARGET)
 
 $(SIM_TARGET): $(SIM_SRC) $(TESTABLE_SRC)
@@ -68,7 +68,7 @@ else
 endif
 	$(HOST_CXX) $(HOST_CXXFLAGS) $^ -o $@
 
-.PHONY: test doctest
+.PHONY: simtest doctest
 
 # include build rules
 include vex/mkrules.mk
