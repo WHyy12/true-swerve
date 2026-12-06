@@ -20,22 +20,38 @@ void SwerveModule::spin_for(vex::turnType dir, double rotation, vex::rotationUni
 }
 
 void SwerveModule::spin_to_position(double rotation, vex::rotationUnits units, double velocity, vex::velocityUnits v_units, bool wait) {
-    double error = std::atan2(std::sin(steer_rotation(units) - rotation), std::cos(steer_rotation(units) - rotation));
+    const double full_turn = units == vex::rotationUnits::deg ? 360.0 : 1.0;
+    const double half_turn = full_turn / 2.0;
+    const double quarter_turn = full_turn / 4.0;
+    const double tolerance = units == vex::rotationUnits::deg ? 1.0 : 0.01;
 
-    if (std::fabs(error) > (units == vex::rotationUnits::deg ? 90.0 : 0.25)) {
-        rotation += units == vex::rotationUnits::deg ? 180.0 : 0.5;
+    const auto normalize_delta = [full_turn, half_turn](double delta) {
+        return util::fmod(delta + half_turn, full_turn) - half_turn;
+    };
+
+    const double current_position = steer_motor.position(units);
+    const double current_rotation = util::fmod(current_position, full_turn);
+    const double shortest_delta = normalize_delta(rotation - current_rotation);
+
+    if (std::fabs(shortest_delta) > quarter_turn) {
+        rotation += half_turn;
         reverse = !reverse;
-
-        error = std::atan2(std::sin(steer_rotation(units) - rotation), std::cos(steer_rotation(units) - rotation));
     }
 
-    while (true) {
-        error = std::atan2(std::sin(steer_rotation(units) - rotation), std::cos(steer_rotation(units) - rotation));
+    // Keep the PID target on the same turn as the current motor position.
+    const double target_position = current_position + normalize_delta(rotation - current_rotation);
 
-        double voltage = steer_pid.calculate(rotation, steer_motor.position(units), 0.02);
+    while (true) {
+        const double position = steer_motor.position(units);
+        const double error = target_position - position;
+        const double voltage = util::clamp(steer_pid.calculate(target_position, position, 0.02), -12.0, 12.0);
         steer_motor.spin(vex::directionType::fwd, voltage, vex::voltageUnits::volt);
 
-        if (wait && std::fabs(error) < (units == vex::rotationUnits::deg ? 1.0 : 0.01)) {
+        if (!wait) {
+            break;
+        }
+
+        if (std::fabs(error) < tolerance) {
             steer_motor.stop();
             break;
         }
