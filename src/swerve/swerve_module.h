@@ -97,7 +97,7 @@ private:
     vex::motor drive_motor;
     vex::motor steer_motor;
 
-    util::PIDController drive_pid = util::PIDController(1.0, 0.0, 0.1);
-    util::PIDController steer_pid = util::PIDController(1.0, 0.0, 0.1);
+    util::PIDController drive_pid = util::PIDController(0.5, 0.1, 0, -0.1, 0.1, -12, 12);
+    util::PIDController steer_pid = util::PIDController(0.5, 0.1, 0, -0.1, 0.1, -12, 12);
 };
 } // swerve
