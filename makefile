@@ -45,7 +45,12 @@ test: $(SIM_TARGET)
 	./$(SIM_TARGET)
 
 $(SIM_TARGET): $(SIM_SRC) $(TESTABLE_SRC)
+ifeq ($(OS),Windows_NT)
+	@if not exist "$(subst /,\,$(BUILD))" mkdir "$(subst /,\,$(BUILD))"
+else
 	@mkdir -p $(BUILD)
+endif
+
 	$(HOST_CXX) $(HOST_CXXFLAGS) $^ -o $@
 
 # --- DOCTEST UNIT TESTS ---
@@ -56,7 +61,11 @@ doctest: $(UNIT_TARGET)
 	./$(UNIT_TARGET)
 
 $(UNIT_TARGET): $(UNIT_SRC) $(TESTABLE_SRC)
+ifeq ($(OS),Windows_NT)
+	@if not exist "$(subst /,\,$(BUILD))" mkdir "$(subst /,\,$(BUILD))"
+else
 	@mkdir -p $(BUILD)
+endif
 	$(HOST_CXX) $(HOST_CXXFLAGS) $^ -o $@
 
 .PHONY: test doctest
