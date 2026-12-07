@@ -19,6 +19,13 @@ void SwerveModule::spin_for(vex::turnType dir, double rotation, vex::rotationUni
     spin_to_position(steer_rotation(units) + rotation, units, reverse ? -velocity : velocity, v_units, wait);
 }
 
+/*
+ * TODO: Wait parameter is currently unused. To make wait usable the PID loop needs to be run in the background.
+ * 
+ * Two main options are creating a new thread or task inside the function, then running the pid loop,
+ * or moving the PID loop into a separate task that runs continuously in the background.
+ * I think the second option is preferable, but might be harder, consider second option first then fallback to first option if needed.
+ */
 void SwerveModule::spin_to_position(double rotation, vex::rotationUnits units, double velocity, vex::velocityUnits v_units, bool wait) {
     const double full_turn = units == vex::rotationUnits::deg ? 360.0 : 1.0;
     const double half_turn = full_turn / 2.0;
@@ -46,10 +53,6 @@ void SwerveModule::spin_to_position(double rotation, vex::rotationUnits units, d
         const double error = target_position - position;
         const double voltage = util::clamp(steer_pid.calculate(target_position, position, 0.02), -12.0, 12.0);
         steer_motor.spin(vex::directionType::fwd, voltage, vex::voltageUnits::volt);
-
-        if (!wait) {
-            break;
-        }
 
         if (std::fabs(error) < tolerance) {
             steer_motor.stop();
