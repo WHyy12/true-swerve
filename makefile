@@ -7,14 +7,14 @@ VERBOSE = 0
 include vex/mkenv.mk
 
 # location of the project source cpp c, and h files
-SRC_C  = $(wildcard src/*.cpp) 
-SRC_C += $(wildcard src/*.c)
-SRC_C += $(wildcard src/*/*.cpp) 
-SRC_C += $(wildcard src/*/*.c)
-SRC_H  = $(wildcard include/*.h)
-SRC_H += $(wildcard include/*/*.h)
-SRC_H += $(wildcard src/*.h)
-SRC_H += $(wildcard src/*/*.h)
+SRC_F := src
+INC_F := include
+
+# Find all .c and .cpp files in both directories
+SRC_C := $(shell find $(SRC_F) $(INC_F) -type f \( -name '*.cpp' -o -name '*.c' \))
+
+# Find all .h and .hpp files in both directories
+SRC_H := $(shell find $(SRC_F) $(INC_F) -type f \( -name '*.h' -o -name '*.hpp' \))
 
 OBJ = $(addprefix $(BUILD)/, $(addsuffix .o, $(basename $(SRC_C))) )
 
@@ -28,7 +28,12 @@ INC_F  = include src
 # build targets
 all: $(BUILD)/$(PROJECT).bin
 
+# include vex build rules
+include vex/mkrules.mk
+
 # --- SHARED HOST TESTING CONFIG ---
+.PHONY: simtest doctest
+
 HOST_CXX = g++
 HOST_CXXFLAGS = -std=c++11 -Wall -Wextra -Iinclude -Isrc
 
@@ -50,7 +55,6 @@ ifeq ($(OS),Windows_NT)
 else
 	@mkdir -p $(BUILD)
 endif
-
 	$(HOST_CXX) $(HOST_CXXFLAGS) $^ -o $@
 
 # --- DOCTEST UNIT TESTS ---
@@ -67,8 +71,3 @@ else
 	@mkdir -p $(BUILD)
 endif
 	$(HOST_CXX) $(HOST_CXXFLAGS) $^ -o $@
-
-.PHONY: simtest doctest
-
-# include build rules
-include vex/mkrules.mk

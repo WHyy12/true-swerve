@@ -27,12 +27,16 @@ $(error Project name cannot contain whitespace: $(PROJECT))
 endif
 
 # SDK path passed from app
-# if not set then environmental variabled used
+# if not set then environmental variables used
 ifeq ("$(origin T)", "command line")
 VEX_SDK_PATH = $(T)
 endif
 # backup if still not set
-VEX_SDK_PATH ?= ${HOME}/sdk
+ifeq ($(OS)","Windows_NT")
+VEX_SDK_PATH ?= $(APPDATA)/Code/User/globalStorage/vexrobotics.vexcode/sdk/cpp/V5/V5_20240802_15_00_00
+else
+VEX_SDK_PATH ?= ${HOME}/.config/Code/User/globalStorage/vexrobotics.vexcode/sdk/cpp/V5/V5_20240802_15_00_00
+endif
 
 # printf_float flag name passed from app (not used in this version)
 ifeq ("$(origin PRINTF_FLOAT)", "command line")
